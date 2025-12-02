@@ -1,0 +1,83 @@
+<!-- Add this CSS to the style section, preferably near the top of responsive design section -->
+<style>
+    /* ===== SKIP LINK & ACCESSIBILITY ===== */
+    .skip-link {
+        position: absolute;
+        top: -50px;
+        left: 10px;
+        background: var(--primary);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 0 0 6px 6px;
+        text-decoration: none;
+        font-weight: 600;
+        z-index: 9999;
+        transition: top 0.3s ease;
+        outline: 3px solid transparent;
+    }
+
+    .skip-link:focus {
+        top: 0;
+        outline: 3px solid var(--secondary);
+        outline-offset: 2px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Enhanced focus styles for all interactive elements */
+    a:focus,
+    button:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+    }
+
+    .nav-link:focus,
+    .sidebar-link:focus,
+    .dropdown-item:focus {
+        background-color: rgba(46, 125, 50, 0.1);
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+    }
+
+    .search-box:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 0;
+    }
+
+    .btn:focus,
+    .btn-cart:focus,
+    .btn-view:focus {
+        outline: 2px solid var(--dark);
+        outline-offset: 2px;
+    }
+
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+        a:focus,
+        button:focus {
+            outline: 3px solid #000;
+            outline-offset: 1px;
+        }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+        
+        .skip-link {
+            transition: none;
+        }
+    }
+
+    /* Focus visible polyfill fallback */
+    .skip-link:focus-visible {
+        top: 0;
+    }
+</style>
